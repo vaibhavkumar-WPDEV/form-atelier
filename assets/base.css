@@ -1,0 +1,82 @@
+/* ============================================================
+   FORM ATELIER — shared base system
+   Built for Belgravia & Co. demo gallery
+   ============================================================ */
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ease:cubic-bezier(.16,1,.3,1);
+  --ease-out:cubic-bezier(.22,.61,.36,1);
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:'Inter',system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  line-height:1.5;
+}
+img{max-width:100%;display:block}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+input,select,textarea{font-family:inherit;font-size:1rem;width:100%}
+a{color:inherit;text-decoration:none}
+
+/* shared field reset for custom forms */
+.f-field{position:relative;margin-bottom:1.4rem}
+.f-label{display:block;font-size:.8rem;letter-spacing:.04em;margin-bottom:.5rem;font-weight:500}
+.f-req{opacity:.55}
+
+/* focus-visible accessibility floor */
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+
+/* reduced motion floor */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
+}
+
+/* progress bar (shared multistep) */
+.steps{display:flex;gap:.5rem;margin-bottom:2rem;list-style:none}
+.steps li{flex:1;height:3px;border-radius:2px;background:rgba(128,128,128,.25);position:relative;overflow:hidden}
+.steps li.active::after{content:"";position:absolute;inset:0;background:currentColor;transform-origin:left;animation:fillbar .5s var(--ease) forwards}
+.steps li.done{background:currentColor}
+@keyframes fillbar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* toast / success */
+.f-success{text-align:center;padding:2rem 1rem}
+.f-success svg{margin:0 auto 1rem}
+
+/* file drop shared */
+.drop{border:1.5px dashed rgba(128,128,128,.4);border-radius:12px;padding:1.6rem;text-align:center;transition:.25s var(--ease);cursor:pointer}
+.drop.over{transform:scale(1.01)}
+.drop input{display:none}
+.filelist{margin-top:.8rem;display:flex;flex-direction:column;gap:.5rem}
+.fileitem{display:flex;align-items:center;gap:.6rem;font-size:.85rem;padding:.5rem .7rem;border-radius:8px;background:rgba(128,128,128,.08)}
+.fileitem .x{margin-left:auto;opacity:.5;cursor:pointer;font-size:1.1rem;line-height:1}
+.fileitem .x:hover{opacity:1}
+
+/* range value bubble */
+.rangewrap{display:flex;align-items:center;gap:1rem}
+.rangewrap input[type=range]{flex:1}
+
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* ============================================================
+   POPUP SYSTEM — toasts + confirmation modals (shared, themeable)
+   ============================================================ */
+.atelier-toast-wrap{position:fixed;top:1.2rem;left:50%;transform:translateX(-50%);z-index:3000;display:flex;flex-direction:column;gap:.6rem;pointer-events:none;width:min(420px,92vw)}
+.atelier-toast{pointer-events:auto;background:#15140f;color:#f0ebdd;border:1px solid rgba(201,162,75,.35);border-radius:12px;padding:.95rem 1.1rem;display:flex;gap:.8rem;align-items:flex-start;box-shadow:0 18px 50px rgba(0,0,0,.5);font-size:.9rem;line-height:1.4;transform:translateY(-16px);opacity:0;transition:.4s var(--ease)}
+.atelier-toast.in{transform:translateY(0);opacity:1}
+.atelier-toast .ic{flex-shrink:0;margin-top:1px}
+.atelier-toast b{display:block;font-weight:600;margin-bottom:.1rem;letter-spacing:.01em}
+.atelier-toast span{opacity:.72}
+
+/* confirmation overlay (popup that appears over a submitted form) */
+.confirm-pop{position:absolute;inset:0;display:grid;place-items:center;z-index:20;opacity:0;pointer-events:none;transition:.45s var(--ease);padding:1.5rem}
+.confirm-pop.in{opacity:1;pointer-events:auto}
+.confirm-pop .veil{position:absolute;inset:0;backdrop-filter:blur(6px)}
+.confirm-pop .panel{position:relative;text-align:center;max-width:340px;transform:scale(.92) translateY(10px);transition:.5s var(--ease)}
+.confirm-pop.in .panel{transform:scale(1) translateY(0)}
+.confirm-pop .seal{width:64px;height:64px;margin:0 auto 1.2rem;border-radius:50%;display:grid;place-items:center;position:relative}
+.confirm-pop .seal::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid currentColor;opacity:.3;animation:sealring 2.4s var(--ease) infinite}
+@keyframes sealring{0%{transform:scale(.9);opacity:.5}100%{transform:scale(1.25);opacity:0}}
+.confirm-pop h3{font-size:1.4rem;margin-bottom:.5rem;line-height:1.15}
+.confirm-pop p{font-size:.92rem;opacity:.72;line-height:1.55}
